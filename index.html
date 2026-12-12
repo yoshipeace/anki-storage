@@ -3,6 +3,10 @@
 <head><meta charset="utf-8"></head>
 <body>
 <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
   window.addEventListener('message', (e) => {
     const d = e.data;
     if (!d || d.app !== 'anki-timer') return;
@@ -15,6 +19,7 @@
       e.source.postMessage({ app: 'anki-timer', id: d.id, ok: true }, '*');
     }
   });
+
   if (window.parent !== window) {
     window.parent.postMessage({ app: 'anki-timer', type: 'ready' }, '*');
   }
